@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  color:#fff;
+  text-align:center;
+  overflow-x:hidden;
+}
+.screen{display:none;padding:30px;}
+.active{display:block;}
+
+.card{
+  background:rgba(255,255,255,0.15);
+  padding:25px;
+  border-radius:25px;
+  max-width:520px;
+  margin:30px auto;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+input{
+  padding:12px;
+  border:none;
+  border-radius:20px;
+  width:80%;
+  text-align:center;
+}
+
+button{
+  margin-top:15px;
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+.menu button{width:80%;margin:10px 0;}
+
+/* ❤️ Coeurs */
+.floating-heart{
+  position:fixed;
+  bottom:-10%;
+  font-size:18px;
+  opacity:0.7;
+  pointer-events:none;
+  animation:floatUp linear forwards;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:0.8;}
+  to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* 💌 Lettre */
+.heart-box{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:200px;
+}
+.heart-btn{
+  font-size:90px;
+  cursor:pointer;
+}
+
+#letterContent{
+  background:#fff3dc;
+  color:#5a2a27;
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transform:scaleY(0);
+  transform-origin:top;
+  transition:all 1.2s ease;
+}
+#letterContent.show{
+  max-height:5000px;
+  opacity:1;
+  transform:scaleY(1);
+}
+
+/* 📸 Galerie */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+.gallery img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="screen active" id="login">
+  <div class="card">
+    <h2>🔐 Entre le secret code</h2>
+    <input type="password" id="code" placeholder="Secret code">
+    <br>
+    <button onclick="checkCode()">Entrer ❤️</button>
+  </div>
+</div>
+
+<!-- WELCOME -->
+<div class="screen" id="welcome">
+  <div class="card">
+    <h1>Welcome my love ❤️</h1>
+    <button onclick="openMenu()">Continuer</button>
+  </div>
+</div>
+
+<!-- MENU -->
+<div class="screen" id="menu">
+  <div class="card menu">
+    <h2>💖 For You 💖</h2>
+    <button onclick="openScreen('letter')">💌 Love Letter</button>
+    <button onclick="openScreen('music')">🎶 Music</button>
+    <button onclick="openScreen('gallery')">📸 Gallery</button>
+  </div>
+</div>
+
+<!-- LOVE LETTER -->
+<div class="screen" id="letter">
+
+  <div class="card" id="heartScreen">
+    <h2>Clique sur le cœur ❤️</h2>
+    <div class="heart-box">
+      <div class="heart-btn" onclick="openLetter()">❤️</div>
+    </div>
+    <button onclick="openMenu()">⬅ Retour</button>
+  </div>
+
+  <div class="card" id="letterContent">
+    <h2>Mon amour</h2>
+
+    <p style="text-align:left;">
+      <b>Mon amour,</b><br><br>
+
+      Cela fait maintenant plus d’un an que nos chemins se sont unis, et chaque jour à tes côtés est un véritable cadeau.<br>
+      Chaque moment, chaque instant que je passe avec toi remplit mon cœur de douceur, de paix et de bonheur.<br><br>
+
+      En ce début de nouvelle année, je rêve de nouvelles aventures, de souvenirs encore plus beaux et de moments inoubliables à partager avec toi.<br>
+      Avec toi, la femme de ma vie, celle que j’aime plus que tout. Tu es la plus belle, la plus ravissante et la plus merveilleuse à mes yeux.<br><br>
+
+      Quand je suis avec toi, le monde devient plus calme. Mes soucis disparaissent et mon cœur s’apaise.<br>
+      Quand je te parle, j’ai l’impression d’être dans un autre monde, un univers où il n’y a que toi et moi.<br><br>
+
+      Je t’aime d’un amour sincère et profond.<br>
+      Je ne peux imaginer ma vie, ni mon avenir, sans toi à mes côtés.<br><br>
+
+      <b>Bonne année Malak, je t’aime 🫶🏻❤️</b>
+    </p>
+
+    <button onclick="openMenu()">⬅ Retour</button>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<div class="screen" id="music">
+  <div class="card">
+    <h2>🎶 Our Love Songs</h2>
+    <iframe width="100%" height="200" src="https://www.youtube.com/embed/RA_Ck7hq0Yk"></iframe>
+    <br><br>
+    <iframe width="100%" height="200" src="https://www.youtube.com/embed/EsfICtUbS6w"></iframe>
+    <button onclick="openMenu()">⬅ Retour</button>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="screen" id="gallery">
+  <div class="card">
+    <h2>📸 Our Memories ❤️</h2>
+    <div class="gallery">
+      <img src="photo1.jpg">
+      <img src="photo2.jpg">
+      <img src="photo3.jpg">
+      <img src="photo4.jpg">
+    </div>
+    <button onclick="openMenu()">⬅ Retour</button>
+  </div>
+</div>
+
+<script>
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="floating-heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(5+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),9000);
+},800);
+
+function checkCode(){
+  if(document.getElementById("code").value.toLowerCase()=="i love you"){
+    openScreen("welcome");
+  }else{
+    alert("Code incorrect ❤️");
+  }
+}
+function openScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+function openMenu(){openScreen("menu");}
+
+function openLetter(){
+  document.getElementById("heartScreen").style.display="none";
+  document.getElementById("letterContent").classList.add("show");
+}
+</script>
+
+</body>
+  </html>
